@@ -19,6 +19,7 @@ A tabela que liga cada teste ao caso manual ou ao requisito está em **[RASTREAB
 | JDK | 21 | compilar e subir o backend | `java -version` |
 | Node.js | 18 ou superior (com npm) | subir o frontend (só para a suíte de UI) | `node --version` |
 | Internet | — | na primeira execução: dependências do Maven, npm, pip e o Chromium do Playwright | — |
+
 As portas **8080** (backend) e **5173** (frontend) precisam estar livres.
 
 ## 2. Estrutura de pastas esperada
