@@ -1,4 +1,8 @@
 # Karajá: GuideAut — Suíte de testes funcionais automatizados
+Responsáveis: 
+Ana Flavia de Castro Segadilha da Silva
+Luiz Fernando Borges Brito
+Paulo Victor Souto de Andrade
 
 Testes de **API** (pytest + requests) e de **interface** (Playwright) do GuideAut, rastreados aos casos de teste manuais do *Documento de Teste de Uso do Sistema*.
 
