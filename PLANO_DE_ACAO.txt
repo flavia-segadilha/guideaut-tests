@@ -1,0 +1,153 @@
+PLANO DE ACAO — ENTREGA UNICA DE TESTES FUNCIONAIS
+
+Projeto: GuideAut
+Disciplina: Topicos Especiais em Computacao II — Verificacao, Validacao e Testes
+Instituicao: Universidade do Estado do Amazonas (UEA) — Escola Superior de Tecnologia
+Turma: ECP08_T01 — 2026/02
+Prazo informado: 09/12/2026, ate 23h59
+
+OBJETIVO
+
+Validar, documentar e entregar um repositorio Git reproduzivel com testes
+funcionais automatizados de interface e API, rastreabilidade, instrucoes de
+execucao e evidencias. A entrega obrigatoria tem prioridade sobre os extras.
+
+SITUACAO OBSERVADA NO REPOSITORIO
+
+- A base usa pytest + requests para API e Playwright para interface. As
+  dependencias estao declaradas em requirements.txt e os marcadores api/ui
+  estao configurados em pytest.ini.
+- O README documenta 28 testes de API, 10 testes de UI, pre-requisitos,
+  instalacao e comandos via scripts/run_suite.py.
+- RASTREABILIDADE.md mapeia os testes para casos manuais CT-01 a CT-20 ou
+  requisitos novos. A tabela deve ser conferida junto com os testes reais
+  antes da entrega.
+- Ha relatorios HTML, JUnit XML e logs em reports/. Os arquivos atuais estao
+  versionados, embora .gitignore ignore novos arquivos nessa pasta. Os
+  relatorios existentes registram falhas e nao comprovam uma execucao aprovada.
+- O README documenta dois defeitos conhecidos como xfail estrito: BUG-001
+  (API aceita Persona sem campos obrigatorios) e BUG-002 (mensagem de erro para
+  e-mail duplicado na UI). Confirmar que continuam sendo resultados esperados,
+  explicar seu status e nao ocultar falhas inesperadas.
+- O script espera guideaut-backend e guideaut-frontend ao lado da suite. Ambos
+  foram clonados de repositorios publicos com esses nomes; confirmar com a
+  equipe se sao exatamente as versoes usadas na Entrega 1.
+- O README agora tem uma secao "Extras" e informa que nenhum extra esta sendo
+  declarado.
+
+PASSO A PASSO
+
+1. Preparar os repositorios do sistema
+   - Obter os repositorios guideaut-backend e guideaut-frontend usados pela
+     equipe na Entrega 1.
+   - Coloca-los ao lado de guideaut-tests ou definir os caminhos corretos nos
+     argumentos --backend e --frontend de scripts/run_suite.py.
+   - Conferir branches, versoes e acesso aos repositorios; nao usar dados ou
+     configuracoes de producao.
+
+2. Preparar o ambiente limpo
+   - Confirmar Python 3.10+, JDK 21 e Node.js 18+, alem das portas 8080 e 5173
+     livres, conforme README.md.
+   - Na pasta guideaut-tests, criar e ativar o ambiente virtual, instalar
+     requirements.txt e instalar o Chromium do Playwright seguindo exatamente
+     os comandos documentados.
+   - Resolver qualquer diferenca entre as instrucoes e o que uma maquina limpa
+     realmente precisa; registrar no README, sem depender de passos escondidos.
+
+3. Executar e validar a suite de API
+   - Rodar: python scripts/run_suite.py --suite api
+   - Confirmar execucao de pelo menos cinco operacoes/endpoints, verificacao
+     de status e corpo, e cenarios negativos.
+   - Verificar se falhas sao independentes, se os dados de teste nao interferem
+     entre si e se os resultados correspondem a RASTREABILIDADE.md.
+   - Investigar qualquer falha inesperada. Para BUG-001, decidir com a equipe
+     se o sistema sera corrigido ou se o defeito permanecera documentado e
+     rastreado como xfail esperado.
+
+4. Executar e validar a suite de UI
+   - Rodar: python scripts/run_suite.py --suite ui
+   - Confirmar pelo menos tres fluxos criticos. A suite documentada cobre
+     login, cadastro, controle de acesso, logout e acessibilidade.
+   - Conferir seletores estaveis, esperas por condicao em vez de pausas fixas,
+     assercoes de resultado e comportamento nos cenarios negativos.
+   - Investigar qualquer falha inesperada. Para BUG-002, decidir com a equipe
+     se a aplicacao sera corrigida ou se o defeito permanecera documentado e
+     rastreado como xfail esperado.
+
+5. Conferir rastreabilidade e documentacao
+   - Comparar cada teste existente em tests/api e tests/ui com a linha
+     correspondente em RASTREABILIDADE.md; corrigir nomes, casos, requisitos
+     ou resultados esperados desatualizados.
+   - Conferir no README pre-requisitos, instalacao, comandos individuais e
+     comando completo; testar as instrucoes sem etapas manuais omitidas.
+   - Adicionar ao README uma secao "Extras" que liste apenas itens realmente
+     entregues e a localizacao da evidencia. Se nao houver extras, declarar
+     isso explicitamente.
+
+6. Gerar e incluir evidencias
+   - Rodar novamente as suites apos as correcoes para gerar relatorios atuais.
+   - Incluir no Git pelo menos um relatorio legivel com resultado individual
+     dos testes (por exemplo, os HTML ou JUnit XML em reports/).
+   - Como reports/ esta ignorada por .gitignore, ajustar a inclusao de forma
+     controlada: permitir os artefatos finais exigidos ou coloca-los em uma
+     pasta de evidencias versionada. Nao incluir logs ou arquivos temporarios
+     sem necessidade.
+   - Conferir que as evidencias correspondem a ultima execucao e mostram
+     claramente aprovados, falhas e xfails.
+
+7. Validar a execucao completa e a entrega
+   - Rodar: python scripts/run_suite.py
+   - Confirmar que o script sobe os servicos, espera que estejam disponiveis,
+     executa API e UI, gera os relatorios e encerra os processos mesmo em caso
+     de erro.
+   - Repetir a execucao, quando houver tempo, para conferir reprodutibilidade.
+   - Revisar git status e o conteudo do repositorio; garantir que testes,
+     README, rastreabilidade, script e evidencias necessarias estao versionados.
+   - Enviar ao Google Classroom o link acessivel ao professor ate o prazo.
+
+8. Avaliar extras somente depois da parte obrigatoria
+   - Se a entrega obrigatoria estiver executando e documentada, avaliar extras
+     que possam ser concluidos e comprovados dentro do prazo: CI/CD (+0,75),
+     testes de unidade (+0,5), TDD (+0,5), cobertura de codigo (+0,5),
+     mutation testing (+0,5), relatorio de qualidade (+0,5) ou mocks/stubs
+     (+0,25).
+   - Listar cada extra entregue na secao "Extras" do README e incluir a
+     evidencia correspondente. Nao declarar bonus sem a evidencia exigida.
+
+CRITERIO DE PRONTO
+
+- As suites de UI e API rodam pelas instrucoes do README, sem configuracao
+  escondida.
+- Existem pelo menos tres fluxos criticos de UI e cinco operacoes/endpoints
+  de API cobertos, com assercoes de comportamento e cenarios negativos.
+- A rastreabilidade esta consistente, os relatorios de execucao estao
+  versionados e o README lista os extras entregues (ou informa que nao ha).
+- O repositorio Git esta acessivel ao professor e o link foi enviado pelo
+  Google Classroom.
+
+ORDEM DE PRIORIDADE
+
+1. Fazer as suites executarem de forma reproduzivel.
+2. Garantir cobertura, assercoes, rastreabilidade, README e evidencias.
+3. Entregar o link acessivel dentro do prazo.
+4. Somente entao implementar e documentar extras.
+
+STATUS APOS EXECUCAO DESTE PLANO
+
+- Passo 1: os repositorios publicos guideaut-backend e guideaut-frontend foram
+  clonados ao lado de guideaut-tests. A equipe deve confirmar que sao as
+  mesmas versoes usadas na Entrega 1 antes do envio final.
+- Passo 2: Java 21, Node.js 26.15.0, npm 11.21.3 e Python 3.15.3 foram
+  disponibilizados. Foi criado o ambiente virtual .venv, requirements.txt foi
+  instalado e o Chromium do Playwright foi instalado.
+- Passos 3 e 4: a execucao completa passou a suite API e a suite UI. API:
+  27 aprovados e 1 xfail (BUG-001). UI: 9 aprovados e 1 xfail (BUG-002).
+- Passo 5: README e rastreabilidade foram mantidos e o README agora registra
+  os resultados finais e a secao Extras (nenhum item declarado).
+- Passo 6: os relatorios HTML, JUnit XML e logs finais foram gerados em
+  reports/ e estao versionados no repositorio da suite.
+- Passo 7: execucao completa validada com python scripts/run_suite.py. O envio
+  ao Google Classroom e a configuracao do repositorio como publico/acessivel
+  ao professor ainda precisam ser feitos pela equipe.
+- Passo 8: nenhum extra foi implementado ou declarado; priorizar concluir e
+  validar a parte obrigatoria.

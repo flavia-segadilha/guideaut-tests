@@ -91,3 +91,19 @@ Os testes marcados com **xfail** documentam defeitos conhecidos e **não** fazem
 |---|---|
 | `test_ct17_persona_com_campos_obrigatorios_em_branco_retorna_400` | **BUG-001**: a API aceita Persona vazia (201 em vez de 400) |
 | `test_ui_ct04_cadastro_email_duplicado_informa_email_ja_cadastrado` | **BUG-002**: com e-mail duplicado, a tela mostra "Erro ao criar conta" em vez de "Este e-mail já está cadastrado" |
+
+O relatório final foi gerado pela execução completa de
+`python scripts/run_suite.py`:
+
+- **API:** 27 aprovados e 1 xfail (BUG-001), sem falhas.
+- **UI:** 9 aprovados e 1 xfail (BUG-002), sem falhas.
+
+Os arquivos HTML e JUnit XML correspondentes estão em `reports/`. Os testes
+marcados com xfail são defeitos conhecidos documentados acima e não contam como
+falhas inesperadas da execução.
+
+## 7. Extras
+
+Nenhum item extra está sendo declarado nesta entrega. Só liste um extra nesta
+seção quando a evidência exigida estiver incluída no repositório; a parte
+obrigatória deve estar executando primeiro.

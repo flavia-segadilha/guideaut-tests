@@ -1,15 +1,15 @@
 ============================= test session starts =============================
-platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.7.0 -- C:\Users\ndf28\Documents\GitHub\guideaut-tests\.venv\Scripts\python.exe
+platform win32 -- Python 3.15.3, pytest-9.1.1, pluggy-1.7.0 -- C:\Users\lfbb\Documents\Faculdade\Topicos 2\Karajá\guideaut-tests\.venv\Scripts\python.exe
 cachedir: .pytest_cache
-metadata: {'Python': '3.12.10', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.1.1', 'pluggy': '1.7.0'}, 'Plugins': {'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0'}}
-rootdir: C:\Users\ndf28\Documents\GitHub\guideaut-tests
+metadata: {'Python': '3.15.3', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.1.1', 'pluggy': '1.7.0'}, 'Plugins': {'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0'}}
+rootdir: C:\Users\lfbb\Documents\Faculdade\Topicos 2\Karajá\guideaut-tests
 configfile: pytest.ini
 plugins: html-4.2.0, metadata-3.1.1, playwright-0.10.0
 collecting ... collected 28 items
 
 tests/api/test_auth_api.py::test_ct05_r1_login_valido_emite_tokens_jwt PASSED [  3%]
-tests/api/test_auth_api.py::test_ct11_login_senha_incorreta_retorna_401_e_audita FAILED [  7%]
-tests/api/test_auth_api.py::test_login_email_inexistente_retorna_401_igual_senha_errada FAILED [ 10%]
+tests/api/test_auth_api.py::test_ct11_login_senha_incorreta_retorna_401_e_audita PASSED [  7%]
+tests/api/test_auth_api.py::test_login_email_inexistente_retorna_401_igual_senha_errada PASSED [ 10%]
 tests/api/test_auth_api.py::test_rota_privada_sem_token_e_negada PASSED  [ 14%]
 tests/api/test_auth_api.py::test_ct10_usuario_comum_recebe_403_em_rotas_admin PASSED [ 17%]
 tests/api/test_auth_api.py::test_ct10_admin_acessa_listagem_paginada PASSED [ 21%]
@@ -26,112 +26,18 @@ tests/api/test_recomendacoes_api.py::test_avaliar_recomendacao_inexistente_retor
 tests/api/test_reports_api.py::test_ct09_ciclo_de_vida_da_denuncia PASSED [ 60%]
 tests/api/test_reports_api.py::test_usuario_comum_nao_pode_moderar_denuncia PASSED [ 64%]
 tests/api/test_users_api.py::test_ct01_cadastro_com_dados_validos PASSED [ 67%]
-tests/api/test_users_api.py::test_ct02_cadastro_senha_abaixo_do_minimo_retorna_400 FAILED [ 71%]
+tests/api/test_users_api.py::test_ct02_cadastro_senha_abaixo_do_minimo_retorna_400 PASSED [ 71%]
 tests/api/test_users_api.py::test_ct03_cadastro_senha_no_limite_exato_minimo PASSED [ 75%]
-tests/api/test_users_api.py::test_ct04_cadastro_email_duplicado_retorna_409_sem_alterar_original FAILED [ 78%]
-tests/api/test_users_api.py::test_ct12_biografia_com_500_caracteres FAILED [ 82%]
+tests/api/test_users_api.py::test_ct04_cadastro_email_duplicado_retorna_409_sem_alterar_original PASSED [ 78%]
+tests/api/test_users_api.py::test_ct12_biografia_com_500_caracteres PASSED [ 82%]
 tests/api/test_users_api.py::test_ct19_bloqueio_e_reativacao_afetam_login PASSED [ 85%]
 tests/api/test_users_api.py::test_ct05_r3_conta_pending_nao_autentica PASSED [ 89%]
 tests/api/test_users_api.py::test_ct20_auditoria_registra_bloqueio_pelo_admin PASSED [ 92%]
-tests/api/test_users_api.py::test_ct18_reset_de_senha_pelo_admin FAILED  [ 96%]
+tests/api/test_users_api.py::test_ct18_reset_de_senha_pelo_admin PASSED  [ 96%]
 tests/api/test_users_api.py::test_alterar_status_de_usuario_inexistente_retorna_404 PASSED [100%]
 
-================================== FAILURES ===================================
-____________ test_ct11_login_senha_incorreta_retorna_401_e_audita _____________
-
-    def test_ct11_login_senha_incorreta_retorna_401_e_audita():
-        """CT-11: senha errada -> 401, sem tokens, e evento LOGIN_FAILED na auditoria."""
-        marcador = f"pytest-ct11-{uuid.uuid4().hex[:8]}"  # identifica o evento desta execu��o
-        r = requests.post(
-            f"{API_URL}/auth/login",
-            json={"email": ADMIN["email"], "password": "senhaErrada999"},
-            headers={"User-Agent": marcador},
-            timeout=TIMEOUT,
-        )
-    
->       assert r.status_code == 401
-E       assert 403 == 401
-E        +  where 403 = <Response [403]>.status_code
-
-tests\api\test_auth_api.py:44: AssertionError
-_________ test_login_email_inexistente_retorna_401_igual_senha_errada _________
-
-    def test_login_email_inexistente_retorna_401_igual_senha_errada():
-        """NF-02 (novo): e-mail inexistente responde igual a senha errada (anti-enumera��o)."""
-        inexistente = api_login("ninguem.aqui@teste.com", "qualquer123")
-        senha_errada = api_login(USER1["email"], "qualquer123")
-    
->       assert inexistente.status_code == senha_errada.status_code == 401
-E       assert 403 == 401
-E        +  where 403 = <Response [403]>.status_code
-
-tests\api\test_auth_api.py:59: AssertionError
-____________ test_ct02_cadastro_senha_abaixo_do_minimo_retorna_400 ____________
-
-    def test_ct02_cadastro_senha_abaixo_do_minimo_retorna_400():
-        """AVL: 5 caracteres (limite inferior - 1)."""
-        email = unique_email("carlos")
-        r = _cadastrar("Carlos Alberto", email, "12345")
-    
->       assert r.status_code == 400
-E       assert 403 == 400
-E        +  where 403 = <Response [403]>.status_code
-
-tests\api\test_users_api.py:52: AssertionError
-_____ test_ct04_cadastro_email_duplicado_retorna_409_sem_alterar_original _____
-
-    def test_ct04_cadastro_email_duplicado_retorna_409_sem_alterar_original():
-        r = _cadastrar("Novo Administrador", ADMIN["email"], "senha123456")
-    
->       assert r.status_code == 409
-E       assert 403 == 409
-E        +  where 403 = <Response [403]>.status_code
-
-tests\api\test_users_api.py:69: AssertionError
-___________________ test_ct12_biografia_com_500_caracteres ____________________
-
-novo_usuario = {'nome': 'Usuario QA', 'email': 'qa.51812a4c9d@teste.com', 'password': 'Senha#123', 'id': '5959cc65-0086-4a60-b38a-af2e92bf73a4'}
-
-    def test_ct12_biografia_com_500_caracteres(novo_usuario):
-        token = api_login(novo_usuario["email"], novo_usuario["password"]).json()["accessToken"]
-        bio = ("abc123XYZ0" * 50)  # exatamente 500 caracteres alfanum�ricos
-        assert len(bio) == 500
-    
-        r = requests.patch(f"{API_URL}/users/me", json={"bio": bio},
-                           headers=bearer(token), timeout=TIMEOUT)
-    
->       assert r.status_code == 200
-E       assert 500 == 200
-E        +  where 500 = <Response [500]>.status_code
-
-tests\api\test_users_api.py:86: AssertionError
-_____________________ test_ct18_reset_de_senha_pelo_admin _____________________
-
-admin_token = 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBndWlkZWF1dC5jb20iLCJyb2xlcyI6WyJBRE1JTiJdLCJub21lIjoiQWRtaW5pc3RyYWRvciIsImlk...AzLWE3MWUtMzJiOGVlYjY0NWVmIiwiaWF0IjoxNzk2ODY4MTI2LCJleHAiOjE3OTY4NzE3MjZ9.y1UTtBK_Osl2A24JvGQfwqdHnL4JxU3WNQSjBprg1OY'
-novo_usuario = {'nome': 'Usuario QA', 'email': 'qa.fb5d4e531d@teste.com', 'password': 'Senha#123', 'id': '022a2e38-ae0a-46b9-9586-607fcd8db9b9'}
-
-    def test_ct18_reset_de_senha_pelo_admin(admin_token, novo_usuario):
-        """O backend gera uma senha tempor�ria aleat�ria e responde 204 (o documento
-        previa 200 e senha escolhida pelo admin). Verificamos o efeito: a senha antiga
-        deixa de funcionar e o evento � auditado com ator e alvo."""
-        r = requests.post(f"{API_URL}/admin/users/{novo_usuario['id']}/reset-password",
-                          headers=bearer(admin_token), timeout=TIMEOUT)
-    
-        assert r.status_code == 204
->       assert api_login(novo_usuario["email"], novo_usuario["password"]).status_code == 401
-E       AssertionError: assert 403 == 401
-E        +  where 403 = <Response [403]>.status_code
-E        +    where <Response [403]> = api_login('qa.fb5d4e531d@teste.com', 'Senha#123')
-
-tests\api\test_users_api.py:150: AssertionError
-- generated xml file: C:\Users\ndf28\Documents\GitHub\guideaut-tests\reports\api-junit.xml -
-- Generated html report: file:///C:/Users/ndf28/Documents/GitHub/guideaut-tests/reports/api-report.html -
+- generated xml file: C:\Users\lfbb\Documents\Faculdade\Topicos 2\Karajá\guideaut-tests\reports\api-junit.xml -
+- Generated html report: file:///C:/Users/lfbb/Documents/Faculdade/Topicos%202/Karaj%C3%A1/guideaut-tests/reports/api-report.html -
 =========================== short test summary info ===========================
-XFAIL tests/api/test_persona_api.py::test_ct17_persona_com_campos_obrigatorios_em_branco_retorna_400 - BUG-001: API aceita Persona com campos obrigat�rios em branco (201 em vez de 400)
-FAILED tests/api/test_auth_api.py::test_ct11_login_senha_incorreta_retorna_401_e_audita
-FAILED tests/api/test_auth_api.py::test_login_email_inexistente_retorna_401_igual_senha_errada
-FAILED tests/api/test_users_api.py::test_ct02_cadastro_senha_abaixo_do_minimo_retorna_400
-FAILED tests/api/test_users_api.py::test_ct04_cadastro_email_duplicado_retorna_409_sem_alterar_original
-FAILED tests/api/test_users_api.py::test_ct12_biografia_com_500_caracteres - ...
-FAILED tests/api/test_users_api.py::test_ct18_reset_de_senha_pelo_admin - Ass...
-=================== 6 failed, 21 passed, 1 xfailed in 5.08s ===================
+XFAIL tests/api/test_persona_api.py::test_ct17_persona_com_campos_obrigatorios_em_branco_retorna_400 - BUG-001: API aceita Persona com campos obrigatórios em branco (201 em vez de 400)
+======================== 27 passed, 1 xfailed in 3.31s ========================
