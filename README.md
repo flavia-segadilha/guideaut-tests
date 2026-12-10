@@ -39,6 +39,12 @@ qualquer-pasta/
 
 Outros nomes ou locais funcionam com `--backend CAMINHO --frontend CAMINHO` (ver seção 4).
 
+> Importante para reprodução: o backend deve incluir as correções de tratamento
+> HTTP usadas na execução final, especialmente respostas `401`, `400` e `409`,
+> o ajuste da biografia no perfil e o filtro JWT sem transação global. Use o
+> commit corrigido do repositório do backend listado pelo grupo. O clone do
+> backend usado nesta entrega não deve ser o commit original sem essas correções.
+
 ## 3. Instalação (uma vez)
 
 Dentro de `guideaut-tests`:
